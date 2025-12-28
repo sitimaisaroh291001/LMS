@@ -17,55 +17,19 @@ class DashboardPage extends StatefulWidget {
 class _DashboardPageState extends State<DashboardPage> {
   int _selectedIndex = 0;
 
+  final List<Widget> _screens = [
+    const _HomeContent(),
+    const CourseListPage(), // We can reuse this as "My Courses" or similar for now
+    const Center(child: Text('Profile Page')), // Placeholder until Profile feature is built
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const DashboardHeader(),
-              const SizedBox(height: 16),
-              PromoBanner(banners: BannerModel.dummies),
-              const SizedBox(height: 32),
-              _buildSectionHeader('Continue Learning', () {}),
-              const SizedBox(height: 16),
-              SizedBox(
-                height: 240,
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  itemCount: Course.myCourses.length,
-                  itemBuilder: (context, index) {
-                    return CourseCard(course: Course.myCourses[index]);
-                  },
-                ),
-              ),
-              const SizedBox(height: 24),
-              _buildSectionHeader('Popular Courses', () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const CourseListPage()),
-                );
-              }),
-              const SizedBox(height: 16),
-              SizedBox(
-                height: 240,
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  itemCount: Course.popularCourses.length,
-                  itemBuilder: (context, index) {
-                    return CourseCard(course: Course.popularCourses[index]);
-                  },
-                ),
-              ),
-              const SizedBox(height: 100), // Bottom padding for nav bar
-            ],
-          ),
-        ),
+      body: IndexedStack(
+        index: _selectedIndex,
+        children: _screens,
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
@@ -86,7 +50,7 @@ class _DashboardPageState extends State<DashboardPage> {
           NavigationDestination(
             icon: Icon(Icons.book_outlined),
             selectedIcon: Icon(Icons.book, color: AppColors.primary),
-            label: 'My Courses',
+            label: 'Explore', // Changed to Explore since it opens CourseList
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline),
@@ -97,8 +61,62 @@ class _DashboardPageState extends State<DashboardPage> {
       ),
     );
   }
+}
 
-  Widget _buildSectionHeader(String title, VoidCallback onSeeAll) {
+class _HomeContent extends StatelessWidget {
+  const _HomeContent();
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const DashboardHeader(),
+            const SizedBox(height: 16),
+            PromoBanner(banners: BannerModel.dummies),
+            const SizedBox(height: 32),
+            _buildSectionHeader(context, 'Continue Learning', () {}),
+            const SizedBox(height: 16),
+            SizedBox(
+              height: 240,
+              child: ListView.builder(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                itemCount: Course.myCourses.length,
+                itemBuilder: (context, index) {
+                  return CourseCard(course: Course.myCourses[index]);
+                },
+              ),
+            ),
+            const SizedBox(height: 24),
+            _buildSectionHeader(context, 'Popular Courses', () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const CourseListPage()),
+              );
+            }),
+            const SizedBox(height: 16),
+            SizedBox(
+              height: 240,
+              child: ListView.builder(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                itemCount: Course.popularCourses.length,
+                itemBuilder: (context, index) {
+                  return CourseCard(course: Course.popularCourses[index]);
+                },
+              ),
+            ),
+            const SizedBox(height: 100), // Bottom padding for nav bar
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSectionHeader(BuildContext context, String title, VoidCallback onSeeAll) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24),
       child: Row(
