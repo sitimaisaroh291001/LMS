@@ -15,7 +15,7 @@ class _CourseListPageState extends State<CourseListPage> {
   String selectedCategory = 'All';
   String searchQuery = '';
   
-  // Dummy data extension for demo purposes
+  // Dummy data provided for UI demonstration as per requirements
   List<Course> get _allCourses {
     // Combine existing dummy data + add more for variety
     return [
