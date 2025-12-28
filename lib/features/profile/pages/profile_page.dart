@@ -35,33 +35,40 @@ class ProfilePage extends StatelessWidget {
           children: [
             const SizedBox(height: 20),
             // Header
-            const Center(
+            Center(
               child: Column(
                 children: [
-                   CircleAvatar(
+                   const CircleAvatar(
                     radius: 50,
                     backgroundImage: NetworkImage('https://i.pravatar.cc/300'),
                   ),
-                   SizedBox(height: 16),
-                   Text(
+                   const SizedBox(height: 16),
+                   const Text(
                     'Student Name',
                     style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
                   ),
-                   Text(
+                   const Text(
+                    '1301213045',
+                    style: TextStyle(color: Colors.grey),
+                  ),
+                   const Text(
                     'student@telkomuniversity.ac.id',
                     style: TextStyle(color: Colors.grey),
                   ),
+                  const SizedBox(height: 16),
+                  OutlinedButton.icon(
+                    onPressed: () {},
+                    icon: const Icon(Icons.edit_outlined),
+                    label: const Text('Edit Profile'),
+                    style: OutlinedButton.styleFrom(
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                    ),
+                  )
                 ],
               ),
             ),
             const SizedBox(height: 32),
             // Menu
-            _buildMenuItem(
-              context,
-              icon: Icons.person_outline,
-              title: 'Edit Profile',
-              onTap: () {},
-            ),
             _buildMenuItem(
               context,
               icon: Icons.notifications_outlined,
