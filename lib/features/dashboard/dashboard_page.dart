@@ -4,6 +4,7 @@ import '../course/data/models/course_model.dart';
 import '../announcement/data/models/banner_model.dart';
 import '../course/widgets/course_card.dart';
 import '../announcement/widgets/promo_banner.dart';
+import '../announcement/pages/announcement_list_page.dart';
 import '../course/pages/course_list_page.dart';
 import '../profile/pages/profile_page.dart';
 import 'widgets/dashboard_header.dart'; // Still in dashboard for now as it's specific
@@ -75,6 +76,13 @@ class _HomeContent extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const DashboardHeader(),
+            const SizedBox(height: 16),
+            _buildSectionHeader(context, 'Announcements', () {
+               Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const AnnouncementListPage()),
+              );
+            }),
             const SizedBox(height: 16),
             PromoBanner(banners: BannerModel.dummies),
             const SizedBox(height: 32),
