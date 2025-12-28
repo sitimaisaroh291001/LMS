@@ -4,6 +4,7 @@ import '../course/data/models/course_model.dart';
 import '../announcement/data/models/banner_model.dart';
 import '../course/widgets/course_card.dart';
 import '../announcement/widgets/promo_banner.dart';
+import '../course/pages/course_list_page.dart';
 import 'widgets/dashboard_header.dart'; // Still in dashboard for now as it's specific
 
 class DashboardPage extends StatefulWidget {
@@ -43,7 +44,12 @@ class _DashboardPageState extends State<DashboardPage> {
                 ),
               ),
               const SizedBox(height: 24),
-              _buildSectionHeader('Popular Courses', () {}),
+              _buildSectionHeader('Popular Courses', () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const CourseListPage()),
+                );
+              }),
               const SizedBox(height: 16),
               SizedBox(
                 height: 240,
