@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../constants/colors.dart';
 
 class AppTheme {
@@ -12,16 +11,16 @@ class AppTheme {
         onPrimary: AppColors.onPrimary,
         primaryContainer: AppColors.primaryContainer,
         onPrimaryContainer: AppColors.onPrimaryContainer,
-        secondary: AppColors.secondary,
-        onSecondary: AppColors.onSecondary,
-        secondaryContainer: AppColors.secondaryContainer,
-        onSecondaryContainer: AppColors.onSecondaryContainer,
+        secondary: AppColors.primary, // Using primary as secondary to keep it simple Red/White
+        onSecondary: AppColors.onPrimary,
+        secondaryContainer: AppColors.primaryContainer,
+        onSecondaryContainer: AppColors.onPrimaryContainer,
         error: AppColors.error,
         onError: AppColors.onError,
         surface: AppColors.surface,
         onSurface: AppColors.onSurface,
       ),
-      textTheme: GoogleFonts.interTextTheme(),
+      // Default font (Roboto on Android, SF on iOS)
       appBarTheme: const AppBarTheme(
         centerTitle: true,
         elevation: 0,

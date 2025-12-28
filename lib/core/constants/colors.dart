@@ -7,17 +7,17 @@ class AppColors {
   static const Color primaryContainer = Color(0xFFFFDAD6);
   static const Color onPrimaryContainer = Color(0xFF410002);
 
-  // Secondary Colors (Grey/Neutral)
-  static const Color secondary = Color(0xFF75565C);
+  // Secondary Colors 
+  static const Color secondary = Color(0xFFB71C1C); 
   static const Color onSecondary = Colors.white;
-  static const Color secondaryContainer = Color(0xFFFFDDAE); // Slightly warm neutral
+  static const Color secondaryContainer = Color(0xFFFFDDAE);
   static const Color onSecondaryContainer = Color(0xFF2C151A);
 
   // Backgrounds
-  static const Color background = Color(0xFFF8FDFF);
-  static const Color onBackground = Color(0xFF191C1D);
-  static const Color surface = Color(0xFFF8FDFF);
-  static const Color onSurface = Color(0xFF191C1D);
+  static const Color background = Colors.white;
+  static const Color onBackground = Colors.black;
+  static const Color surface = Colors.white; // Pure White
+  static const Color onSurface = Colors.black;
 
   // Error
   static const Color error = Color(0xFFBA1A1A);
