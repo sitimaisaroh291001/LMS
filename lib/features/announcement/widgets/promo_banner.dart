@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../data/dummy_data.dart';
+import '../data/models/banner_model.dart';
 
 class PromoBanner extends StatelessWidget {
   final List<BannerModel> banners;

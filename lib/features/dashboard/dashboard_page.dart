@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:learning_ms/core/constants/colors.dart';
-import 'package:learning_ms/features/dashboard/data/dummy_data.dart';
-import 'package:learning_ms/features/dashboard/widgets/course_card.dart';
-import 'package:learning_ms/features/dashboard/widgets/dashboard_header.dart';
-import 'package:learning_ms/features/dashboard/widgets/promo_banner.dart';
+import '../../core/constants/colors.dart';
+import '../course/data/models/course_model.dart';
+import '../announcement/data/models/banner_model.dart';
+import '../course/widgets/course_card.dart';
+import '../announcement/widgets/promo_banner.dart';
+import 'widgets/dashboard_header.dart'; // Still in dashboard for now as it's specific
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
