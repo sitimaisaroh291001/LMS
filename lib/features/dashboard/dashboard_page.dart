@@ -78,7 +78,12 @@ class _HomeContent extends StatelessWidget {
             const SizedBox(height: 16),
             PromoBanner(banners: BannerModel.dummies),
             const SizedBox(height: 32),
-            _buildSectionHeader(context, 'Continue Learning', () {}),
+            _buildSectionHeader(context, 'Continue Learning', () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const CourseListPage()),
+              );
+            }),
             const SizedBox(height: 16),
             SizedBox(
               height: 240,
