@@ -5,6 +5,7 @@ import '../announcement/data/models/banner_model.dart';
 import '../course/widgets/course_card.dart';
 import '../announcement/widgets/promo_banner.dart';
 import '../course/pages/course_list_page.dart';
+import '../profile/pages/profile_page.dart';
 import 'widgets/dashboard_header.dart'; // Still in dashboard for now as it's specific
 
 class DashboardPage extends StatefulWidget {
@@ -19,8 +20,8 @@ class _DashboardPageState extends State<DashboardPage> {
 
   final List<Widget> _screens = [
     const _HomeContent(),
-    const CourseListPage(), // We can reuse this as "My Courses" or similar for now
-    const Center(child: Text('Profile Page')), // Placeholder until Profile feature is built
+    const CourseListPage(), 
+    const ProfilePage(),
   ];
 
   @override
